@@ -6,8 +6,74 @@
 
 ## Installation
 
+```bash
 git clone https://github.com/salmanshahriar/nextjs-boilerplate-production-ready.git
 cd nextjs-boilerplate-production-ready
 
 npm install
 # or: yarn / pnpm / bun
+```
+
+## Running locally
+
+```bash
+npm run dev
+```
+
+Then open `http://localhost:3000`.
+
+## First-time setup
+
+1. **Environment file**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Update:
+
+   - `NEXT_PUBLIC_APP_URL`
+   - `NEXTAUTH_URL`, `NEXTAUTH_SECRET`
+   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+   - `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`
+   - `AUTH_ADMIN_EMAILS` (comma-separated admin emails)
+
+2. **Main app config**
+
+   Edit `lib/config/app-main-meta-data.json`:
+
+   - App name, tagline, description
+   - Domain and canonical path
+   - Languages and locales (including RTL)
+   - Organization, social links, images, icons, theme
+
+   This one file drives:
+
+   - SEO metadata
+   - sitemap
+   - robots.txt
+   - manifest
+   - i18n locale list
+
+## Useful scripts
+
+```bash
+npm run dev           # dev server
+npm run build         # production build
+npm run start         # run production build
+
+npm run lint          # ESLint
+npm run lint:fix      # ESLint + fix
+
+npm run test          # Vitest
+npm run test:watch    # Vitest watch
+npm run test:coverage # Vitest coverage
+
+npm run e2e           # Playwright E2E
+npm run e2e:ui        # Playwright E2E UI
+npm run e2e:webkit    # WebKit-only E2E
+
+npm run prettier      # Prettier check
+npm run prettier:fix  # Prettier write
+```
+
