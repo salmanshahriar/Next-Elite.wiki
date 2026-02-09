@@ -156,3 +156,48 @@ export const healthResponseSchema = z.object({
 export type HealthResponse = z.infer<typeof healthResponseSchema>;
 ```
 
+### Auth & RBAC overview
+
+Auth is handled by **NextAuth.js** with optional Google OAuth and role-based access built into the routing layer.
+
+- Sign-in page: `app/auth/login/page.tsx`
+- Unauthorized page: `app/unauthorized/page.tsx`
+- After sign-in, users are redirected to `/dashboard`.
+
+Auth-related env vars:
+
+- `NEXTAUTH_URL`
+- `NEXTAUTH_SECRET`
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED`
+- `AUTH_ADMIN_EMAILS` (comma-separated admin emails)
+
+RBAC is implemented using **parallel routes** under `app/(protected)`:
+
+```txt
+app/
+  (protected)/
+    @admin/
+      dashboard/
+    @user/
+      dashboard/
+    layout.tsx
+```
+
+`app/(protected)/layout.tsx` reads the current user role from the auth context and chooses the correct segment:
+
+- `@admin` for admin role
+- `@user` for regular users
+
+To add another role (e.g. `moderator`):
+
+1. Create a new parallel route:
+
+   ```bash
+   mkdir -p app/(protected)/@moderator/dashboard
+   ```
+
+2. Add pages under that folder.
+3. Extend the role logic in the protected layout to render `@moderator` when the user’s role matches.
+
