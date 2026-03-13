@@ -1,10 +1,6 @@
-# Next.js Production-Ready Boilerplate
-
-Ship in days, not weeks. One config. i18n, RBAC, Google OAuth, SEO & more – wired and ready to go.
-
 ## What this boilerplate gives you
 
-- Next.js 15 (App Router, Server Components)
+- Next.js 16
 - TypeScript (strict)
 - Tailwind CSS + shadcn/ui
 - Dark mode via next-themes
@@ -34,6 +30,6 @@ Less ideal for:
 
 ## Links
 
-- Live demo: https://nextjs-boilerplate-production-ready.vercel.app/
-- Repo: https://github.com/salmanshahriar/nextjs-boilerplate-production-ready
-- Use as template: https://github.com/salmanshahriar/nextjs-boilerplate-production-ready/generate
+- Live demo: https://nextjs-elite-boilerplate.vercel.app/
+- Repo: https://github.com/salmanshahriar/Nextjs-Elite-Boilerplate
+- Use as template: https://github.com/salmanshahriar/Nextjs-Elite-Boilerplate/generate
