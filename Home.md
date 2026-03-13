@@ -32,4 +32,3 @@ Less ideal for:
 
 - Live demo: https://nextjs-elite-boilerplate.vercel.app/
 - Repo: https://github.com/salmanshahriar/Nextjs-Elite-Boilerplate
-- Use as template: https://github.com/salmanshahriar/Nextjs-Elite-Boilerplate/generate
