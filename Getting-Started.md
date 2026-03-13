@@ -119,7 +119,7 @@ To add a language:
 
 Endpoint: `GET /api/health`
 
-Implementation: `app/api/health/route.ts`
+Implementation: `src/app/api/health/route.ts`
 
 ```ts
 export async function GET() {
@@ -131,8 +131,8 @@ export async function GET() {
 
 Auth is handled by **NextAuth.js** with optional Google OAuth and role-based access built into the routing layer.
 
-- Sign-in page: `app/auth/login/page.tsx`
-- Unauthorized page: `app/unauthorized/page.tsx`
+- Sign-in page: `src/app/auth/login/page.tsx`
+- Unauthorized page: `src/app/unauthorized/page.tsx`
 - After sign-in, users are redirected to `/dashboard`.
 
 Auth-related env vars:
