@@ -1,42 +1,42 @@
 ## What this boilerplate gives you
 
-- Next.js 16
+- Next.js 16 (App Router, Server Components by default)
 - TypeScript (strict)
-- Tailwind CSS + shadcn/ui
-- Dark mode via next-themes
-- NextAuth.js with Google OAuth
-- Role-based access (User/Admin via parallel routes)
-- Central JSON config for SEO, app metadata, and languages
-- Type-safe i18n with RTL (en, bn, ar)
+- Tailwind CSS v4 + shadcn/ui
+- Dark mode (system / light / dark) via built-in `ThemeProvider` (no `next-themes`)
+- BetterAuth (email/password, optional Google OAuth) with optional Upstash Redis session store
+- RBAC (User/Admin) with role-based routing via parallel routes (`@user` / `@admin`) under `(protected)`
+- Central JSON config for app metadata + SEO + languages: `src/features/site/site.config.json` (drives metadata, sitemap, robots, manifest)
+- Type-safe i18n with RTL support via `next-intl` using **cookie-based locale** (no URL prefix). Locales included: `en`, `bn`, `ar`, `fr`, `es`, `zh` (Simplified)
 - Vitest + React Testing Library
 - Playwright E2E
-- GitHub Actions (lint, test, build, E2E)
-- Health check endpoint for infra
+- GitHub Actions (typecheck, lint, tests, build, E2E)
+- Infra-friendly health check endpoint: `GET /api/health`
 
 ## When to use it
 
 Best for:
 
-- SaaS apps with multiple user roles
-- International apps (especially with RTL)
-- Startups needing a fast, professional launch
-- Enterprise projects with auth/role requirements
+- SaaS apps that consume an external API (REST/GraphQL/BFF)
+- Apps with multiple roles (admin/user dashboards) and protected routing
+- International apps (especially RTL)
+- Teams that want strong DX + quality gates from day one
 
 Less ideal for:
 
 - Simple landing pages
-- Apps with very custom auth flows
-- Projects that don’t need i18n or RBAC
+- Projects that need a database/ORM baked into the starter
+- Apps with highly custom auth that won’t fit BetterAuth’s model
 
 ## Links
 
-- Live demo: https://nextjs-elite-boilerplate.vercel.app/
-- Repo: https://github.com/salmanshahriar/Nextjs-Elite-Boilerplate
+- Live demo: `https://nextjs-elite-boilerplate.vercel.app/`
+- Repo: `https://github.com/salmanshahriar/Nextjs-Elite-Boilerplate`
 
 ## Prerequisites
 
-- Node.js 18.17 or later
-- npm, yarn, pnpm, or bun
+- Node.js **20.9** or later
+- npm / yarn / pnpm / bun
 
 ## Installation
 
@@ -51,6 +51,7 @@ npm install
 ## Running locally
 
 ```bash
+cp .env.example .env
 npm run dev
 ```
 
@@ -58,96 +59,85 @@ Then open `http://localhost:3000`.
 
 ## First-time setup
 
-1. **Environment file**
+### 1) Environment file
 
-   ```bash
-   cp .env.example .env
-   ```
+Copy:
 
-   Update:
+```bash
+cp .env.example .env
+```
 
-   - `NEXT_PUBLIC_APP_URL`
-   - `NEXTAUTH_URL`, `NEXTAUTH_SECRET`
-   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
-   - `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`
-   - `AUTH_ADMIN_EMAILS` (comma-separated admin emails)
+Common vars (see `.env.example` for the full list):
 
-2. **Main app config**
+- `BETTER_AUTH_SECRET` (required in production; keep it \(>= 32 chars\))
+- `BETTER_AUTH_URL` (optional; can be derived on Vercel)
+- `AUTH_ADMIN_EMAILS` (comma-separated admin emails)
+- `NEXT_PUBLIC_DEMO_MODE=true|false` (opt-in demo panel on the login page)
+- Optional Upstash (if you want Redis-backed sessions):
+  - `UPSTASH_REDIS_REST_URL`
+  - `UPSTASH_REDIS_REST_TOKEN`
+- Optional Google OAuth (if enabled in your BetterAuth config):
+  - `GOOGLE_CLIENT_ID`
+  - `GOOGLE_CLIENT_SECRET`
 
-   Edit `src/shared/lib/config/app-main-meta-data.json`:
+### 2) Main app config (app + SEO + i18n)
 
-   - App name, tagline, description
-   - Domain and canonical path
-   - Languages and locales (including RTL)
-   - Organization, social links, images, icons, theme
+Edit:
 
-   This one file drives:
+- `src/features/site/site.config.json`
 
-   - SEO metadata
-   - sitemap
-   - robots.txt
-   - manifest
-   - i18n locale list
+This one file drives:
+
+- App name/branding
+- SEO metadata (Open Graph, Twitter, JSON-LD)
+- Supported locales (including RTL)
+- sitemap / robots.txt / manifest
 
 ## Useful scripts
 
 ```bash
-npm run dev           # dev server
-npm run build         # production build
-npm run start         # run production build
+npm run dev            # dev server
+npm run build          # production build
+npm run start          # run production build
 
-npm run lint          # ESLint
-npm run lint:fix      # ESLint + fix
+npm run lint           # ESLint
+npm run lint:fix       # ESLint + fix
 
-npm run test          # Vitest
-npm run test:watch    # Vitest watch
-npm run test:coverage # Vitest coverage
+npm run test           # Vitest
+npm run test:watch     # Vitest watch
+npm run test:coverage  # Vitest coverage
 
-npm run e2e           # Playwright E2E
-npm run e2e:ui        # Playwright E2E UI
-npm run e2e:webkit    # WebKit-only E2E
+npm run e2e            # Playwright E2E
+npm run e2e:ui         # Playwright E2E UI
 
-npm run prettier      # Prettier check
-npm run prettier:fix  # Prettier write
+npm run prettier       # Prettier check
+npm run prettier:fix   # Prettier write
 ```
 
 ---
 
 ## Configuration
 
-### App & SEO config (`src/shared/lib/config/app-main-meta-data.json`)
+### App & SEO config (`src/features/site/site.config.json`)
 
-Single JSON file that controls:
+Central JSON config controls:
 
-- App name, title, description, tagline
-- Domain, canonical path, category, audience
-- Keywords and feature list
-- Languages (supported/default, locale metadata, RTL)
-- Organization + contact info
-- Social links
-- Images and icons
-- Theme colors
-- Pricing metadata
-- Manifest path
+- App name, description, social meta
+- SEO defaults (Open Graph / Twitter / JSON-LD)
+- Supported locales + RTL
+- Manifest settings
+- Sitemap/robots inputs
 
-This config is read in `src/shared/lib/config/site.ts` and used by:
+Used by:
 
-- `app/layout.tsx` (metadata, Open Graph, Twitter, icons, theme-color)
-- `app/sitemap.ts`
-- `app/robots.ts`
-- `app/manifest.ts`
-- i18n locale list
-
-To add a language:
-
-1. Add a new entry in `languages.supported` and `languages.locales` in `app-main-meta-data.json`.
-2. Create `locales/<code>.json` with the same structure as `locales/en.json`.
-3. Import it in `src/shared/lib/i18n/get-translations.ts` and add to the `translations` object.
-4. If using strict keys, update `TranslationKeys` in `src/shared/lib/i18n/types.ts`.
+- `src/app/layout.tsx` (metadata)
+- `src/app/sitemap.ts`
+- `src/app/robots.ts`
+- `src/app/manifest.ts`
 
 ### Environment variables (`.env`)
 
-`.env.example` documents required vars. Copy it to `.env` and fill in values.
+`.env.example` documents the recommended set. Copy it to `.env` and fill in values.
 
 ### Health check
 
@@ -163,25 +153,15 @@ export async function GET() {
 
 ### Auth & RBAC overview
 
-Auth is handled by **NextAuth.js** with optional Google OAuth and role-based access built into the routing layer.
+Auth is handled by **BetterAuth** (API-driven). After sign-in, users are routed to `/dashboard`.
 
-- Sign-in page: `src/app/auth/login/page.tsx`
-- Unauthorized page: `src/app/unauthorized/page.tsx`
-- After sign-in, users are redirected to `/dashboard`.
+- Login route: `src/app/(auth)/login/page.tsx`
+- Protected routes: `src/app/(protected)/...`
 
-Auth-related env vars:
-
-- `NEXTAUTH_URL`
-- `NEXTAUTH_SECRET`
-- `GOOGLE_CLIENT_ID`
-- `GOOGLE_CLIENT_SECRET`
-- `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED`
-- `AUTH_ADMIN_EMAILS` (comma-separated admin emails)
-
-RBAC is implemented using **parallel routes** under `app/(protected)`:
+RBAC routing is implemented using **parallel routes** under `(protected)`:
 
 ```txt
-app/
+src/app/
   (protected)/
     @admin/
       dashboard/
@@ -190,19 +170,15 @@ app/
     layout.tsx
 ```
 
-`src/app/(protected)/layout.tsx` reads the current user role from the auth context and chooses the correct segment:
-
-- `@admin` for admin role
-- `@user` for regular users
+`src/app/(protected)/layout.tsx` chooses which slot to render based on the current user’s permissions/role.
 
 To add another role (e.g. `moderator`):
 
 1. Create a new parallel route:
 
-   ```bash
-   mkdir -p src/app/(protected)/@moderator/dashboard
-   ```
+```bash
+mkdir -p src/app/(protected)/@moderator/dashboard
+```
 
 2. Add pages under that folder.
-3. Extend the role logic in the protected layout to render `@moderator` when the user’s role matches.
-
+3. Extend your role/permission mapping (RBAC) and update the protected layout slot selection accordingly.
